@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Almaz_shop_tj</title>
+<style>
+:root{--bg:#fff7f6;--card:#fff;--ink:#2a1214;--mute:#8a6a6c;--red:#e11d2e;--red2:#ff5a4d;--line:#f1d9d7;--pill:#ffe6e3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150506;--card:#241012;--ink:#fbeaea;--mute:#b58f91;--line:#3a1a1d;--pill:#3a1519;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#150506;--card:#241012;--ink:#fbeaea;--mute:#b58f91;--line:#3a1a1d;--pill:#3a1519;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;max-width:560px;margin:auto;padding-bottom:110px;min-height:100vh}
+header{display:flex;align-items:center;gap:10px;padding:14px 16px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--red),var(--red2));display:grid;place-items:center;color:#fff;font-size:22px}
+.brand{flex:1;line-height:1.2}.brand b{font-size:17px}.brand small{color:var(--mute);display:block}
+.bal{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:8px 12px;font-weight:700;cursor:pointer}
+h2{margin:6px 16px 12px;font-size:26px}
+.hero{margin:6px 16px 18px;padding:22px;border-radius:22px;color:#fff;background:linear-gradient(120deg,#9d0f1c,var(--red) 55%,var(--red2))}
+.hero h3{margin:0 0 6px;font-size:24px}.hero p{margin:0 0 14px;opacity:.9}
+.btn{border:0;background:var(--red);color:#fff;font:inherit;font-weight:700;border-radius:24px;padding:12px 20px;cursor:pointer}
+.hero .btn{background:#fff;color:var(--red)}.btn:disabled{opacity:.45}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;position:relative;display:flex;flex-direction:column;gap:2px}
+.p .n{font-size:24px;font-weight:800}.p .s{color:var(--mute);font-size:13px}
+.p .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.p .pr{font-weight:700}
+.add{width:40px;height:40px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:18px;cursor:pointer}
+.tag{position:absolute;top:10px;right:10px;background:var(--red);color:#fff;font-size:11px;font-weight:700;border-radius:8px;padding:2px 7px}
+.chips{display:flex;gap:8px;padding:0 16px 12px;overflow-x:auto}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:8px 14px;font:inherit;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--red);color:#fff;border-color:var(--red)}
+.box{margin:0 16px 14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.big{background:linear-gradient(120deg,#9d0f1c,var(--red));color:#fff;border:0;border-radius:20px;padding:22px;margin:0 16px 14px}
+.big b{font-size:38px;display:block}
+.amts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 16px 12px}
+.amts button{padding:12px 0;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+input,select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin:6px 0}
+.menu{margin:0 16px 14px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.menu div{padding:15px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;cursor:pointer}
+.menu div:last-child{border:0}.menu span{color:var(--mute)}
+.menu .adm{color:var(--red);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 16px 14px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.stats b{font-size:20px;display:block}.stats small{color:var(--mute)}
+.me{margin:0 16px 14px;display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.av{width:56px;height:56px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:700}
+nav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(540px,calc(100% - 20px));display:flex;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:6px;box-shadow:0 6px 24px rgba(225,29,46,.18);z-index:9}
+nav button{flex:1;border:0;background:none;color:var(--mute);font:inherit;font-size:10.5px;padding:8px 1px;border-radius:24px;cursor:pointer}
+nav button.on{background:var(--pill);color:var(--red);font-weight:700}
+nav i{display:block;font-style:normal;font-size:20px}
+.ord{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:20px;z-index:20;opacity:0;transition:.25s;pointer-events:none}
+.toast.on{opacity:1}
+.back{margin:0 16px 10px;background:none;border:0;color:var(--red);font:inherit;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+<div class="logo" onclick="lg()">💎</div>
+<div class="brand"><b>Almaz_shop_tj</b><small id="hid">●</small></div>
+<div class="bal" id="hb" onclick="go('bal')">0,31 с +</div>
+</header>
+<main id="v"></main>
+<nav id="nav"></nav>
+<div class="toast" id="t"></div>
+<script>
+var S={bal:0,tab:'shop',cat:'Ҳама',cart:[],orders:[],buys:0,spent:0,checks:[],names:{},
+prods:[
+{n:'110',u:'алмос',p:8.5,c:'Алмос'},{n:'341',u:'алмос',p:26,c:'Алмос',h:1},
+{n:'572',u:'алмос',p:41,c:'Алмос'},{n:'1166',u:'алмос',p:81,c:'Алмос',h:1},
+{n:'2398',u:'алмос',p:160,c:'Алмос'},{n:'6160',u:'алмос',p:400,c:'Алмос',tg:'ФОИДАНОК'},
+{n:'Ҳафтаина',u:'Free Fire',p:16,c:'Ваучер',h:1},{n:'Лайт',u:'Free Fire',p:5,c:'Ваучер'},
+{n:'Моҳона',u:'Free Fire',p:60,c:'Ваучер'},{n:'Level 6',u:'Free Fire',p:5.5,c:'Level Up'},
+{n:'Level 10',u:'Free Fire',p:6,c:'Level Up'},{n:'Level 15',u:'Free Fire',p:7,c:'Level Up'},
+{n:'Level 20',u:'Free Fire',p:8,c:'Level Up'},{n:'Level 25',u:'Free Fire',p:8,c:'Level Up'},
+{n:'Level 30',u:'Free Fire',p:9,c:'Level Up'}]};
+try{var d=JSON.parse(localStorage.getItem('as')||'null');if(d){S.bal=d.bal;S.orders=d.orders;S.buys=d.buys;S.spent=d.spent;S.prods=d.prods;S.cards=d.cards;S.subs=d.subs;S.checks=d.checks||[];S.names=d.names||{};S.reviews=d.reviews||[]}}catch(e){}
+function save(){try{localStorage.setItem('as',JSON.stringify({bal:S.bal,orders:S.orders,buys:S.buys,spent:S.spent,prods:S.prods,cards:S.cards,subs:S.subs,checks:S.checks,names:S.names,reviews:S.reviews}))}catch(e){}}
+function f(x){return String(+x.toFixed(2)).replace('.',',')+' с'}
+function toast(m){var t=document.getElementById('t');t.textContent=m;t.className='toast on';setTimeout(function(){t.className='toast'},1800)}
+function go(t){if((t=='adm')&&!S.adm)t='shop';S.tab=t;r()}
+function add(i){S.cart.push(i);toast('Ба сабад илова шуд');r()}
+function buy(){var tot=S.cart.reduce(function(a,i){return a+S.prods[i].p},0);
+if(!tot)return toast('Сабад холӣ аст');var id=document.getElementById('gid');
+if(!id||!id.value.trim())return toast('ID-и бозиро ворид кунед');
+if(tot>S.bal)return toast('Баланс кофӣ нест');
+S.bal-=tot;S.buys+=S.cart.length;S.spent+=tot;
+S.cart.forEach(function(i){S.orders.unshift({n:S.prods[i].n+' '+S.prods[i].u,p:S.prods[i].p,id:id.value.trim(),ph:S.myid,t:new Date().toLocaleString('ru-RU'),st:'new'})});
+S.cart=[];save();toast('Фармоиш қабул шуд');go('ord')}
+function topup(a){a=+a;if(a<2)return toast('Ҳадди ақал 2 сомонӣ');S.bal+=a;save();toast('Баланс пур шуд: +'+a+' с');r()}
+function addp(){var n=document.getElementById('an').value,p=+document.getElementById('ap').value,c=document.getElementById('ac').value;
+if(!n||!p)return toast('Ном ва нархро ворид кунед');S.prods.push({n:n,u:'Free Fire',p:p,c:c});save();toast('Маҳсулот илова шуд');r()}
+function delp(i){S.prods.splice(i,1);save();r()}
+function card(p,i){return '<div class="p" style="cursor:pointer" onclick="opn('+i+')">'+(p.h?'<span class="tag">ХИТ</span>':p.tg?'<span class="tag" style="background:#16a36a">'+p.tg+'</span>':'')+'<div>💎</div><div class="n">'+p.n+'</div><div class="s">'+p.u+'</div><div class="row"><span class="pr">'+f(p.p)+'</span><button class="add" onclick="event.stopPropagation();add('+i+')" aria-label="Ба сабад">🛒</button></div></div>'}
+var V={
+shop:function(){var cats=['Ҳама','Алмос','Ваучер','Level Up'];
+return '<div class="hero"><h3>Free Fire СНГ</h3><p>Алмос ба ID · 1–5 дақиқа</p><button class="btn" onclick="S.cat=\'Алмос\';r()">Харидан</button></div><h2>Free Fire СНГ</h2><div class="chips">'+
+cats.map(function(c){return '<button class="chip'+(c==S.cat?' on':'')+'" onclick="S.cat=\''+c+'\';r()">'+c+'</button>'}).join('')+'</div><div class="grid">'+
+S.prods.map(function(p,i){return (S.cat=='Ҳама'||p.c==S.cat)?card(p,i):''}).join('')+'</div>'+
+'<div class="box" style="margin-top:16px"><b>Донат ба ID — бе парол</b><br><span style="color:var(--mute)">Мо танҳо ID-и бозиро истифода мебарем. Агар донат нарасад, пул ба баланси шумо бармегардад.</span><br><br><b>Автоматӣ — одатан дар 1–5 дақиқа</b></div>'},
+cart:function(){var tot=0;var rows=S.cart.map(function(i){tot+=S.prods[i].p;return '<div class="ord"><span>'+S.prods[i].n+' '+S.prods[i].u+'</span><b>'+f(S.prods[i].p)+'</b></div>'}).join('');
+return '<h2>Сабад</h2><div class="box">'+(rows||'<span style="color:var(--mute)">Сабад холӣ аст. Маҳсулот интихоб кунед.</span>')+'<p><b>Ҷамъ: '+f(tot)+'</b></p><input id="gid" inputmode="numeric" placeholder="ID-и бозии Free Fire"><button class="btn" style="width:100%;margin-top:8px" onclick="buy()">Пардохт кардан</button><button class="btn" style="width:100%;margin-top:8px;background:var(--pill);color:var(--red)" onclick="S.cart=[];r()">Холӣ кардан</button></div>'},
+det:function(){var p=S.prods[S.sel];if(!p)return V.shop();var g=S.gid||'',ok=S.chk&&S.chk.id==g,after=S.bal-p.p;var st=function(n,t,on,d){return `<span class="chip${on?' on':''}" style="flex:1;text-align:center;padding:8px 4px;font-size:13px">${d?'✓':n} ${t}</span>`};var nm=Object.keys(S.names||{}).slice(-3).reverse();
+return `<button class="back" onclick="go('shop')">‹ Бозгашт</button><div class="hero" style="text-align:center"><div style="font-size:54px">💎</div><div style="font-size:46px;font-weight:800">${p.n}</div><div>${p.u} · Free Fire СНГ</div><div style="display:inline-block;background:rgba(255,255,255,.22);border-radius:20px;padding:8px 20px;margin-top:12px;font-weight:700">${f(p.p)}</div></div><div class="chips" style="overflow:visible">${st(1,'Баста',0,1)}${st(2,'ID',!ok,ok)}${st(3,'Харид',ok,0)}</div><div class="box"><b>ID-и аккаунти Free Fire СНГ</b><input id="gid" inputmode="numeric" placeholder="Масалан 1572916350" value="${g}" oninput="S.gid=this.value.replace(/[^0-9]/g,'');S.chk=null"><small style="color:var(--mute)">ID дар профили бозӣ, зери номи шумо навишта шудааст.</small><div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">${nm.map(function(i){return `<button class="chip" onclick="S.gid='${i}';S.chk=null;r()">${i} · ${S.names[i]}</button>`}).join('')}</div>${ok?`<div class="box" style="background:var(--pill);margin:0 0 10px"><small style="color:var(--mute)">Номи аккаунт</small><br><b style="font-size:19px">${S.chk.name}</b>${DEMO?`<br><small style="color:var(--mute)">Намоишӣ: барои номи ҳақиқӣ API лозим аст</small>`:''}</div><button class="btn" style="width:100%" onclick="buyNow()">Харидан · ${f(p.p)}</button>`:`<button class="btn" style="width:100%" onclick="chk()">Санҷиш</button>`}</div><button class="btn" style="width:calc(100% - 32px);margin:0 16px 12px;background:var(--pill);color:var(--red)" onclick="add(${S.sel})">🛒 Ба сабад</button><div class="box"><div class="ord"><span>Нарх</span><b>${f(p.p)}</b></div><div class="ord"><span>Баланси шумо</span><b>${f(S.bal)}</b></div><div class="ord" style="border:0"><span>Пас аз харид</span><b style="color:${after<0?'var(--red)':'inherit'}">${after<0?'Кофӣ нест':f(after)}</b></div></div>`},
+bal:function(){S.cards=S.cards||[];var A=[50,100,200,500],ok=S.amt>=2;
+var h=`<h2>Баланс</h2><div class="big">Баланси шумо<b>${f(S.bal)}</b></div>`;
+if(!S.conf){
+h+=`<div style="margin:0 16px 8px;color:var(--mute);font-weight:700;font-size:13px;letter-spacing:.5px">① МАБЛАҒРО ИНТИХОБ КУНЕД</div><div class="amts">${A.map(function(a){return `<button style="${S.amt==a?'background:var(--red);color:#fff':''}" onclick="S.amt=${a};r()">${a}</button>`}).join('')}</div><div class="box" style="display:flex;align-items:center;gap:8px;padding:4px 16px"><input id="ca" type="number" inputmode="numeric" min="2" placeholder="Ё маблағи дилхоҳ — аз 2 с" value="${S.amt||''}" oninput="amtIn(this.value)" style="border:0;margin:0;background:none;outline:0"><span style="color:var(--mute)">сомонӣ</span></div><div style="margin:0 16px 12px;color:var(--mute)">Ҳадди ақал — <b>2 сомонӣ</b></div><button id="go" class="btn" style="width:calc(100% - 32px);margin:0 16px 14px;padding:16px;font-size:17px" onclick="goc()" ${ok?'':'disabled'}>${ok?'Тасдиқ кардан · '+S.amt+' с 😊':'Маблағро интихоб кунед'}</button>`}
+else{
+h+=`<div class="box"><div style="display:flex;justify-content:space-between;align-items:center"><b>Кортро интихоб кунед</b><button class="chip" onclick="S.conf=0;S.cardSel=null;r()">‹ Маблағ</button></div>`+(S.cards.length?S.cards.map(function(c,i){return `<div class="ord" onclick="S.cardSel=${i};r()" style="cursor:pointer;${S.cardSel===i?'background:var(--pill);border-radius:12px;padding:10px':''}"><span><b>${c.b}</b><br><small style="color:var(--mute)">${c.h}</small></span><b>${c.n}</b></div>`}).join(''):'<br><span style="color:var(--mute)">Корт ҳоло нест.</span>')+`</div>`;
+var sc=S.cards[S.cardSel];
+if(sc){h+=`<div class="box" style="text-align:center"><div style="font-size:36px;font-weight:800">${S.amt} TJS</div><div style="font-size:22px;font-weight:800;margin:8px 0;letter-spacing:1px">${sc.n}</div><button class="chip" onclick="cp('${sc.n}')">Нусха</button><input id="cf" type="file" accept="image/*" style="margin-top:12px"><button class="btn" style="width:100%;margin-top:4px" onclick="sendchk()">Чекро фиристед</button></div>`}}
+var mine=S.checks.filter(function(c){return c.uid==S.myid});if(mine.length)h+=`<div class="box"><b>Чекҳои ман</b>`+mine.map(function(c){return `<div class="ord"><span>${f(c.amt)}<br><small style="color:var(--mute)">${c.t}</small></span>${stl(c.st)}</div>`}).join('')+`</div>`;
+return h},
+bal0:function(){return '<h2>Баланс</h2><div class="big">Баланси шумо<b>'+f(S.bal)+'</b></div><div class="amts">'+[50,100,200,500].map(function(a){return '<button onclick="topup('+a+')">'+a+'</button>'}).join('')+'</div><div class="box"><input id="ca" type="number" min="2" placeholder="Ё маблағи дилхоҳ — аз 2 с"><button class="btn" style="width:100%" onclick="topup(document.getElementById(\'ca\').value)">Пур кардан</button></div>'+cardsHtml()+'<div class="box"><b>Пардохт тавассути SmartPay</b><p style="color:var(--mute)">Маблағро интихоб кунед, бонкро интихоб кунед (Алиф, Душанбе Сити, Эсхата, Ориёнбонк), «Пардохт кардан»-ро пахш кунед. Баланс худкор пур мешавад.</p></div>'},
+ord:function(){return '<h2>Фармоишҳо</h2><div class="box">'+(S.orders.map(function(o){return '<div class="ord"><span>'+o.n+'<br><small style="color:var(--mute)">ID: '+o.id+'</small></span><span style="text-align:right"><b>'+f(o.p)+'</b><br><small>'+(o.st=='done'?'<span style="color:#16a36a">Иҷро шуд</span>':o.st=='new'?'<span style="color:var(--mute)">Дар интизорӣ</span>':'')+'</small></span></div>'}).join('')||'<span style="color:var(--mute)">Ҳоло фармоиш нест.</span>')+'</div>'},
+prof:function(){return '<h2>Профил</h2><div class="me"><div class="av">М</div><div><b>Муштарӣ +'+S.myid+'</b><br><span style="color:var(--mute)">Рақами телефон: +'+S.myid+'</span></div></div><div class="stats"><div><b>'+S.buys+'</b><small>Харидҳо</small></div><div><b>'+Math.round(S.spent)+'</b><small>Харочот, с</small></div><div><b>0</b><small>Рефералҳо</small></div></div>'+
+'<div class="menu"><div>Купонҳои ман<span>›</span></div><div onclick="revp()">Отзыв гузоштан<span>›</span></div><div>Навиштан ба дастгирӣ<span>›</span></div><div>Telegram-и мо<span>›</span></div><div onclick="th()">Мавзӯъ<span>Автомат ›</span></div><div>Забон<span>Тоҷикӣ ›</span></div><div>Сиёсати махфият<span>›</span></div></div>'},
+adm:function(){if(!S.adm)return V.shop();sync();var at=S.at||'chk';var tabs=[['chk','Қабули чекҳо'+(pcount()?' ('+pcount()+')':'')],['ord','Харидҳо'+(ocount()?' ('+ocount()+')':'')],['cards','Кортҳо'],['dia','Алмосҳо'],['rev','Таърихи отзывҳо'],['subs','Обуначиён']];
+var h='<button class="back" onclick="go(\'shop\')">‹ Дӯкон</button><h2>Панели админ</h2><button class="back" onclick="alo()">Баромад</button><div class="chips">'+tabs.map(function(x){return '<button class="chip'+(x[0]==at?' on':'')+'" onclick="S.at=\''+x[0]+'\';r()">'+x[1]+'</button>'}).join('')+'</div>';
+if(at=='ord'){var li=S.orders.map(function(o,i){return {o:o,i:i}}),np=li.filter(function(x){return x.o.st=='new'}),dd=li.filter(function(x){return x.o.st!='new'});var oc=function(x,btn){var o=x.o;return `<div style="border-top:1px solid var(--line);padding:12px 0"><div style="font-size:17px"><b>${o.ph?'+'+esc(o.ph):'—'}</b></div><div>ID: <b>${esc(o.id)}</b> <button class="chip" onclick="cp('${esc(o.id)}')">Нусха</button></div><div>${esc(o.n)} · ${f(o.p)}</div><small style="color:var(--mute)">${o.t||''}</small>${btn?`<button class="btn" style="width:100%;margin-top:8px;background:#16a36a" onclick="fin(${x.i})">Иҷро шуд</button>`:''}</div>`};h+=`<div class="box"><b>Харидҳои нав (${np.length})</b>`+(np.map(function(x){return oc(x,1)}).join('')||'<br><span style="color:var(--mute)">Хариди нав нест.</span>')+`</div><div class="box"><b>Таърих</b>`+(dd.slice(0,30).map(function(x){return oc(x,0)}).join('')||'<br><span style="color:var(--mute)">Ҳоло холӣ аст.</span>')+`</div>`}
+if(at=='rev'){h+=`<div class="box"><b>Таърихи отзывҳо (${S.reviews.length})</b>`+(S.reviews.map(function(v){return `<div style="border-top:1px solid var(--line);padding:12px 0"><b>+${esc(v.ph)}</b> <span style="color:#f5a623">${'★'.repeat(v.r)}</span><br>${esc(v.x)}<br><small style="color:var(--mute)">${v.t}</small></div>`}).join('')||'<br><span style="color:var(--mute)">Отзыв нест.</span>')+`</div>`}
+if(at=='chk'){var pend=S.checks.filter(function(c){return c.st=='new'}),done=S.checks.filter(function(c){return c.st!='new'});h+=`<div class="box"><b>Чекҳои нав (${pend.length})</b>`+(pend.map(function(c){return `<div style="border-top:1px solid var(--line);padding:12px 0"><div style="display:flex;gap:8px;margin-bottom:8px"><button class="btn" style="flex:1;background:#16a36a" onclick="decide(${c.id},'ok')">Қабул</button><button class="btn" style="flex:1;background:#e11d2e" onclick="decide(${c.id},'bad')">Хато</button></div><b>${f(c.amt)}</b> · +${c.uid}<br><small style="color:var(--mute)">${c.bank} ${c.cn} · ${c.t}</small><img src="${c.img}" alt="Чек" style="width:100%;border-radius:12px;margin-top:8px"></div>`}).join('')||'<br><span style="color:var(--mute)">Чеки нав нест.</span>')+`</div><div class="box"><b>Таърих</b>`+(done.slice(0,15).map(function(c){return `<div class="ord"><span>${f(c.amt)} · +${c.uid}<br><small style="color:var(--mute)">${c.t}</small></span>${stl(c.st)}</div>`}).join('')||'<br><span style="color:var(--mute)">Ҳоло холӣ аст.</span>')+`</div>`}
+if(at=='cards'){h+='<div class="box"><b>Корти нав</b><select id="cb"><option>Алиф</option><option>Душанбе Сити</option><option>Эсхата</option><option>Ориёнбонк</option></select><input id="cn" inputmode="numeric" placeholder="Рақами корт"><input id="ch" placeholder="Номи соҳиби корт"><button class="btn" style="width:100%" onclick="addc()">Илова кардан</button></div><div class="box"><b>Кортҳои ман</b>'+(S.cards.map(function(c,i){return '<div class="ord"><span>'+c.b+'<br><small style="color:var(--mute)">'+c.n+' · '+c.h+'</small></span><button class="chip" onclick="delc('+i+')">Нест кардан</button></div>'}).join('')||'<br><span style="color:var(--mute)">Ҳоло корт нест.</span>')+'</div>'}
+if(at=='dia'){h+='<div class="box"><b>Нархи алмосҳо ва маҳсулотҳо</b>'+S.prods.map(function(p,i){return '<div class="ord"><span>'+p.n+' '+p.u+'</span><span><input style="width:84px;display:inline-block;margin:0" type="number" step="0.5" value="'+p.p+'" onchange="setpr('+i+',this.value)"> с <button class="chip" onclick="delp('+i+')">✕</button></span></div>'}).join('')+'</div><div class="box"><b>Маҳсулоти нав</b><input id="an" placeholder="Ном (масалан 520)"><input id="ap" type="number" placeholder="Нарх, сомонӣ"><select id="ac"><option>Алмос</option><option>Ваучер</option><option>Level Up</option></select><button class="btn" style="width:100%" onclick="addp()">Илова кардан</button></div>'}
+if(at=='subs'){var sum=S.subs.reduce(function(a,s){return a+s.bal},0);h+='<div class="stats"><div><b>'+S.subs.length+'</b><small>Обуначӣ</small></div><div><b>'+Math.round(sum)+'</b><small>Ҷамъи баланс, с</small></div><div><b>'+S.orders.length+'</b><small>Фармоиш</small></div></div><div class="box">'+S.subs.map(function(s){return '<div class="ord" style="flex-wrap:wrap;gap:6px"><span><b>+'+s.id+'</b><br><small style="color:var(--mute)">'+s.ph+' · '+s.t+'</small></span><b>'+f(s.bal)+'</b><span style="width:100%"><input id="sb'+s.id+'" type="number" placeholder="Баланси нав" style="width:55%;display:inline-block;margin:0"> <button class="chip" onclick="setbal('+s.id+',document.getElementById(\'sb'+s.id+'\').value)">Иваз кардан</button></span></div>'}).join('')+'</div>'}
+return h},
+adm0:function(){var tot=S.orders.reduce(function(a,o){return a+o.p},0);
+return '<button class="back" onclick="go(\'prof\')">‹ Профил</button><h2>Панели админ</h2><div class="stats"><div><b>'+S.orders.length+'</b><small>Фармоиш</small></div><div><b>'+Math.round(tot)+'</b><small>Даромад, с</small></div><div><b>'+S.prods.length+'</b><small>Маҳсулот</small></div></div>'+
+'<div class="box"><b>Маҳсулоти нав</b><input id="an" placeholder="Ном (масалан 520 алмос)"><input id="ap" type="number" placeholder="Нарх, сомонӣ"><select id="ac"><option>Алмос</option><option>Ваучер</option><option>Level Up</option></select><button class="btn" style="width:100%" onclick="addp()">Илова кардан</button></div>'+
+'<div class="box"><b>Маҳсулотҳо</b>'+S.prods.map(function(p,i){return '<div class="ord"><span>'+p.n+' · '+f(p.p)+'</span><button class="chip" onclick="delp('+i+')">Нест кардан</button></div>'}).join('')+'</div>'+
+'<div class="box"><b>Фармоишҳои охирин</b>'+(S.orders.slice(0,8).map(function(o){return '<div class="ord"><span>'+o.n+'<br><small>ID: '+o.id+'</small></span><b>'+f(o.p)+'</b></div>'}).join('')||'<br><span style="color:var(--mute)">Ҳоло фармоиш нест.</span>')+'</div>'}};
+V.det=function(){var p=S.prods[S.sel];if(!p)return V.shop();var g=S.gid||'',after=S.bal-p.p;return `<button class="back" onclick="go('shop')">‹ Бозгашт</button><div class="hero" style="text-align:center"><div style="font-size:54px">💎</div><div style="font-size:46px;font-weight:800">${p.n}</div><div>${p.u} · Free Fire СНГ</div><div style="display:inline-block;background:rgba(255,255,255,.22);border-radius:20px;padding:8px 20px;margin-top:12px;font-weight:700">${f(p.p)}</div></div><div class="box"><b>ID-и аккаунти Free Fire СНГ</b><input id="gid" inputmode="numeric" placeholder="Масалан 1572916350" value="${g}" oninput="S.gid=this.value.replace(/[^0-9]/g,'')"><small style="color:var(--mute)">ID дар профили бозӣ, зери номи шумо навишта шудааст.</small><button class="btn" style="width:100%;margin-top:12px" onclick="buyNow()">Харидан · ${f(p.p)}</button></div><button class="btn" style="width:calc(100% - 32px);margin:0 16px 12px;background:var(--pill);color:var(--red)" onclick="add(${S.sel})">🛒 Ба сабад</button><div class="box"><div class="ord"><span>Нарх</span><b>${f(p.p)}</b></div><div class="ord"><span>Баланси шумо</span><b>${f(S.bal)}</b></div><div class="ord" style="border:0"><span>Пас аз харид</span><b style="color:${after<0?'var(--red)':'inherit'}">${after<0?'Кофӣ нест':f(after)}</b></div></div>`};
+V.rev=function(){S.rt=S.rt||5;return `<button class="back" onclick="go('prof')">‹ Профил</button><h2>Отзыв гузоштан</h2><div class="box"><div style="font-size:34px;letter-spacing:4px">${[1,2,3,4,5].map(function(n){return `<span onclick="S.rx=document.getElementById('rt').value;S.rt=${n};r()" style="cursor:pointer;color:${n<=S.rt?'#f5a623':'var(--line)'}">★</span>`}).join('')}</div><textarea id="rt" rows="4" placeholder="Фикри шумо..." style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin:8px 0">${esc(S.rx||'')}</textarea><button class="btn" style="width:100%" onclick="sendrev()">Фиристодан</button></div>`};
+V.admlogin=function(){return `<button class="back" onclick="go('shop')">‹ Дӯкон</button><h2>Вуруд барои админ</h2><div class="box"><div style="display:flex;gap:8px;align-items:center"><b style="font-size:18px">+992</b><input id="ap1" inputmode="numeric" maxlength="9" placeholder="Рақами телефон" oninput="this.value=this.value.replace(/[^0-9]/g,'')"></div><input id="ap2" type="password" placeholder="Парол" autocomplete="off"><button class="btn" style="width:100%;margin-top:6px" onclick="alog()">Даромадан</button></div>`};
+function th(){var h=document.documentElement,d=h.getAttribute('data-theme')=='dark';h.setAttribute('data-theme',d?'light':'dark')}
+function sync(){S.cards=S.cards||[];S.subs=S.subs||[];S.checks=S.checks||[];S.names=S.names||{};S.reviews=S.reviews||[];S.subs=S.subs.filter(function(s){return String(s.id).length>=12});var id=myid();if(!id)return;var m=S.subs.find(function(s){return s.id==id});if(!m){m={id:id,name:'Муштарӣ №'+id,ph:'+'+id};S.subs.push(m)}m.bal=S.bal;m.t=new Date().toLocaleString('ru-RU')}
+var DEMO=true;
+function myid(){if(S.adm===undefined){try{S.adm=sessionStorage.getItem('admok')=='1'}catch(e){S.adm=false}}if(!S.myid){var v=null;try{v=localStorage.getItem('aph')}catch(e){}if(v&&v.length>=12)S.myid=v}return S.myid||''}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function hh(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return String(h)}
+var AH={p:'47c534ab435b389bf6ee7c3d1870348bfecada255ff0f8e108212ffa14934068',w:'be402de886106982187a85cb1c0bc9e4e03442fd7ac18c32e2ed820c19aa31b2'},FA=0,FL=0;
+function sha256(m){var K=[],H=[],n,c=0,p,d;for(n=2;c<64;n++){p=1;for(d=2;d*d<=n;d++)if(n%d==0){p=0;break}if(p){if(c<8)H[c]=(Math.pow(n,.5)%1)*4294967296|0;K[c++]=(Math.pow(n,1/3)%1)*4294967296|0}}
+var b=unescape(encodeURIComponent(m)),l=b.length,w=[],i,j;for(i=0;i<l;i++)w[i>>2]|=b.charCodeAt(i)<<(24-(i%4)*8);w[l>>2]|=0x80<<(24-(l%4)*8);for(i=0;i<((((l+8)>>6)+1)<<4);i++)w[i]=w[i]|0;w[(((l+8)>>6)<<4)+15]=l*8;
+function R(x,k){return(x>>>k)|(x<<(32-k))}
+for(i=0;i<w.length;i+=16){var W=w.slice(i,i+16),a=H.slice();for(j=16;j<64;j++){var s0=R(W[j-15],7)^R(W[j-15],18)^(W[j-15]>>>3),s1=R(W[j-2],17)^R(W[j-2],19)^(W[j-2]>>>10);W[j]=(W[j-16]+s0+W[j-7]+s1)|0}
+for(j=0;j<64;j++){var t1=a[7]+(R(a[4],6)^R(a[4],11)^R(a[4],25))+((a[4]&a[5])^(~a[4]&a[6]))+K[j]+W[j],t2=(R(a[0],2)^R(a[0],13)^R(a[0],22))+((a[0]&a[1])^(a[0]&a[2])^(a[1]&a[2]));a=[(t1+t2)|0,a[0],a[1],a[2],(a[3]+t1)|0,a[4],a[5],a[6]]}
+for(j=0;j<8;j++)H[j]=(H[j]+a[j])|0}
+return H.map(function(x){return('00000000'+(x>>>0).toString(16)).slice(-8)}).join('')}
+function sh(x){return sha256('almaz|tj|'+x)}
+var LC=0,LT=0;function lg(){var n=Date.now();LC=(n-LT<1200)?LC+1:1;LT=n;if(LC>=20){LC=0;S.adm?go('adm'):go('admlogin')}}
+function alog(){var n=Date.now();if(n<FL)return toast('Баъдтар кӯшиш кунед');var ph=document.getElementById('ap1').value,p=document.getElementById('ap2').value;
+if(sh('992'+ph)===AH.p&&sh(p)===AH.w){FA=0;try{sessionStorage.setItem('admok','1')}catch(e){}S.adm=true;go('adm')}
+else{FA++;if(FA>=5){FA=0;FL=n+60000;toast('Бисёр кӯшиш. 1 дақиқа интизор шавед')}else toast('Рақам ё парол нодуруст')}}
+function alo(){try{sessionStorage.removeItem('admok')}catch(e){}S.adm=false;go('shop')}
+function ocount(){return S.orders.filter(function(o){return o.st=='new'}).length}
+function fin(i){S.orders[i].st='done';save();toast('Иҷро шуд');r()}
+function revp(){go('rev')}
+function sendrev(){var x=document.getElementById('rt').value.trim();if(!x)return toast('Матнро нависед');S.reviews.unshift({ph:S.myid,r:S.rt||5,x:x,t:new Date().toLocaleString('ru-RU')});S.rx='';S.rt=5;save();toast('Раҳмат! Отзыв фиристода шуд');go('prof')}
+function doreg(){var v=document.getElementById('ph').value;if(v.length!=9)return toast('Рақам бояд 9 рақама бошад');S.myid='992'+v;try{localStorage.setItem('aph',S.myid)}catch(e){}r()}
+function reg(){document.getElementById('nav').innerHTML='';document.getElementById('hid').textContent='';document.getElementById('v').innerHTML=`<div class="box" style="margin-top:40px"><h2 style="margin:0 0 8px">Хуш омадед!</h2><p style="color:var(--mute)">Барои давом додан рақами телефони худро ворид кунед.</p><div style="display:flex;gap:8px;align-items:center"><b style="font-size:18px">+992</b><input id="ph" inputmode="numeric" maxlength="9" placeholder="901234567" oninput="this.value=this.value.replace(/[^0-9]/g,'')"></div><button class="btn" style="width:100%;margin-top:8px" onclick="doreg()">Давом додан</button></div>`}
+function opn(i){S.sel=i;S.chk=null;S.gid='';go('det')}
+function chk(){var g=S.gid||'';if(g.length<6)return toast('ID-и дурустро ворид кунед');var nm=S.names[g]||('Бозингар '+g.slice(-4));S.names[g]=nm;S.chk={id:g,name:nm};save();r()}
+function buyNow(){var p=S.prods[S.sel];if((S.gid||'').length<6)return toast('ID-и бозиро ворид кунед');if(p.p>S.bal){toast('Баланс кофӣ нест. Пур кунед');return go('bal')}S.bal-=p.p;S.buys++;S.spent+=p.p;S.orders.unshift({n:p.n+' '+p.u,p:p.p,id:S.gid,ph:S.myid,t:new Date().toLocaleString('ru-RU'),st:'new'});S.chk=null;S.gid='';save();toast('Харид анҷом ёфт: −'+f(p.p));go('ord')}
+function cp(n){try{navigator.clipboard.writeText(n).then(function(){toast('Рақам нусха шуд')},function(){toast(n)})}catch(e){toast(n)}}
+function pcount(){return S.checks.filter(function(c){return c.st=='new'}).length}
+function sendchk(){var inp=document.getElementById('cf');if(!(S.amt>=2))return toast('Маблағро интихоб кунед');var card=S.cards[S.cardSel];if(!card)return toast('Кортро интихоб кунед');if(!inp||!inp.files[0])return toast('Расми чекро интихоб кунед');var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,800/Math.max(im.width,im.height));var c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.checks.unshift({id:Date.now(),uid:S.myid,amt:S.amt,bank:card.b,cn:card.n,img:c.toDataURL('image/jpeg',0.7),st:'new',t:new Date().toLocaleString('ru-RU')});S.amt=0;S.conf=0;S.cardSel=null;save();toast('Чек фиристода шуд. Интизор шавед');r()};im.src=fr.result};fr.readAsDataURL(inp.files[0])}
+function decide(id,st){var c=S.checks.find(function(x){return x.id==id});if(!c||c.st!='new')return;c.st=st;if(st=='ok'){if(c.uid==S.myid)S.bal+=c.amt;else{var s=S.subs.find(function(x){return x.id==c.uid});if(s)s.bal+=c.amt}}save();toast(st=='ok'?'Қабул шуд: +'+c.amt+' с':'Чек рад карда шуд');r()}
+function stl(s){return s=='ok'?'<b style="color:#16a36a">Қабул шуд</b>':s=='bad'?'<b style="color:#e11d2e">Хато</b>':'<span style="color:var(--mute)">Дар интизорӣ</span>'}
+function addc(){var n=document.getElementById('cn').value.trim();if(!n)return toast('Рақами кортро ворид кунед');S.cards.push({b:document.getElementById('cb').value,n:n,h:document.getElementById('ch').value.trim()});save();toast('Корт илова шуд');r()}
+function delc(i){S.cards.splice(i,1);save();r()}
+function setpr(i,v){v=+v;if(!(v>0))return toast('Нарх нодуруст аст');S.prods[i].p=v;save();toast('Нарх нав шуд')}
+function setbal(id,v){if(v===''||isNaN(+v))return toast('Маблағро ворид кунед');var s=S.subs.find(function(x){return x.id==id});s.bal=+v;if(id==S.myid)S.bal=+v;save();toast('Баланс нав шуд');r()}
+function cardsHtml(){S.cards=S.cards||[];if(!S.cards.length)return '';return '<div class="box"><b>Ба корт гузаронед</b>'+S.cards.map(function(c){return '<div class="ord"><span>'+c.b+'<br><small style="color:var(--mute)">'+c.h+'</small></span><b>'+c.n+'</b></div>'}).join('')+'</div>'}
+function amtIn(v){S.amt=+v;var g=document.getElementById('go');if(!g)return;var ok=S.amt>=2;g.disabled=!ok;g.textContent=ok?'Тасдиқ кардан · '+S.amt+' с 😊':'Маблағро интихоб кунед'}
+function goc(){if(!(S.amt>=2))return toast('Ҳадди ақал 2 сомонӣ');S.conf=1;S.cardSel=null;r()}
+function r(){sync();if(!S.myid)return reg();document.getElementById('hid').textContent='● +'+S.myid;document.getElementById('v').innerHTML=V[S.tab]();document.getElementById('hb').textContent=f(S.bal)+' +';
+var T=[['shop','🏠','Дўкон'],['bal','💳','Баланс'],['ord','📋','Фармоишҳо'],['prof','👤','Профил'],['cart','🛒','Сабад'+(S.cart.length?' ('+S.cart.length+')':'')]];
+if(S.adm)T.push(['adm','🛠','Админ'+((pcount()+ocount())?' ('+(pcount()+ocount())+')':'')]);document.getElementById('nav').innerHTML=T.map(function(x){var on=S.tab==x[0];return '<button class="'+(on?'on':'')+'" onclick="go(\''+x[0]+'\')"><i>'+x[1]+'</i>'+x[2]+'</button>'}).join('');window.scrollTo(0,0)}
+if(location.hash=='#adm-69a658558897'){S.tab=S.adm?'adm':'admlogin';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+r();
+</script>
+</body>
+</html>
